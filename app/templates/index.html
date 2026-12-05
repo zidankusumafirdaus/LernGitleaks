@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="get" style="margin-bottom:1rem">
+  <input type="text" name="q" value="{{ q }}" placeholder="Cari judul atau penulis..." style="width:70%">
+  <button type="submit">Cari</button>
+</form>
+{% if books %}
+<table>
+  <thead><tr><th>#</th><th>Judul</th><th>Penulis</th><th>Tahun</th><th>ISBN</th>{% if session.logged_in %}<th>Aksi</th>{% endif %}</tr></thead>
+  <tbody>
+  {% for b in books %}
+    <tr>
+      <td>{{ b.id }}</td><td>{{ b.title }}</td><td>{{ b.author }}</td><td>{{ b.year or '-' }}</td><td>{{ b.isbn or '-' }}</td>
+      {% if session.logged_in %}
+      <td>
+        <a class="btn" href="{{ url_for('books.update', book_id=b.id) }}">Ubah</a>
+        <form class="inline" method="post" action="{{ url_for('books.delete', book_id=b.id) }}" onsubmit="return confirm('Hapus buku ini?')">
+          <button type="submit">Hapus</button>
+        </form>
+      </td>
+      {% endif %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Belum ada buku{% if q %} yang cocok dengan "{{ q }}"{% endif %}.</p>
+{% endif %}
+{% endblock %}

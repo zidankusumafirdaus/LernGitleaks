@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+.pytest_cache/
+books.db
+gitleaks-report.*
+
+# CATATAN LAB: .env SENGAJA tidak ditulis di sini supaya ter-commit.
+# Lihat docs/05-remediasi.md untuk cara memperbaikinya.

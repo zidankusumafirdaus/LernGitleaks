@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ mode }} Buku{% endblock %}
+{% block content %}
+<h2>{{ mode }} Buku</h2>
+<form method="post">
+  <label for="title">Judul *</label>
+  <input type="text" id="title" name="title" value="{{ book.get('title', '') or '' }}" required>
+  <label for="author">Penulis *</label>
+  <input type="text" id="author" name="author" value="{{ book.get('author', '') or '' }}" required>
+  <label for="year">Tahun</label>
+  <input type="number" id="year" name="year" value="{{ book.get('year', '') or '' }}">
+  <label for="isbn">ISBN</label>
+  <input type="text" id="isbn" name="isbn" value="{{ book.get('isbn', '') or '' }}">
+  <p style="margin-top:1rem"><button type="submit">Simpan</button> <a class="btn" href="{{ url_for('books.index') }}">Batal</a></p>
+</form>
+{% endblock %}

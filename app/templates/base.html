@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Bukuku{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    nav { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd; padding-bottom: .75rem; margin-bottom: 1.5rem; }
+    nav a { margin-right: 1rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #eee; }
+    .flash { padding: .6rem .9rem; border-radius: 6px; margin-bottom: .75rem; background: #eef; }
+    .flash.success { background: #e6f6e6; } .flash.danger { background: #fde8e8; }
+    .flash.warning { background: #fff6dd; } .flash.info { background: #e8f1fd; }
+    label { display: block; margin-top: .75rem; font-weight: 600; }
+    input[type=text], input[type=password], input[type=number] { width: 100%; padding: .5rem; box-sizing: border-box; }
+    button, .btn { padding: .45rem .9rem; border: 1px solid #888; background: #f5f5f5; border-radius: 6px; cursor: pointer; text-decoration: none; color: inherit; font-size: .95rem; }
+    form.inline { display: inline; }
+    .warn { background: #fff3cd; border: 1px solid #ffe08a; padding: .6rem .9rem; border-radius: 6px; font-size: .9rem; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div><strong>📚 Bukuku</strong> &nbsp; <a href="{{ url_for('books.index') }}">Daftar</a>
+      {% if session.logged_in %}<a href="{{ url_for('books.create') }}">Tambah buku</a>{% endif %}</div>
+    <div>
+      {% if session.logged_in %}<a href="{{ url_for('auth.logout') }}">Logout</a>
+      {% else %}<a href="{{ url_for('auth.login') }}">Login</a>{% endif %}
+    </div>
+  </nav>
+  <div class="warn">⚠️ Ini lab belajar gitleaks. Secret di <code>.env</code> sengaja bocor dan semuanya palsu.</div>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</body>
+</html>

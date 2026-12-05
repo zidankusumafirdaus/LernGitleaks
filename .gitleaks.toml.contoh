@@ -1,0 +1,55 @@
+# Konfigurasi contoh gitleaks untuk lab Bukuku.
+#
+# Pakai:
+#   cp .gitleaks.toml.contoh .gitleaks.toml
+#   gitleaks git . -v
+# Gitleaks membaca .gitleaks.toml di akar repo secara otomatis.
+
+title = "Gitleaks lab Bukuku"
+
+# Pakai rule bawaan, lalu tambah rule kita sendiri.
+[extend]
+useDefault = true
+
+# ---------------------------------------------------------------------
+# Rule kustom
+# ---------------------------------------------------------------------
+
+# Password admin di file konfigurasi.
+# Nilai harus di akhir baris agar ADMIN_PASSWORD = os.getenv(...) tidak
+# dianggap secret. Pakai [ \t], bukan \s, karena \s ikut menelan newline.
+[[rules]]
+id = "bukuku-admin-password"
+description = "Password admin tertulis di file konfigurasi"
+regex = '''(?im)ADMIN_PASSWORD[ \t]*=[ \t]*['"]?([^\s'"(]{6,})['"]?[ \t]*$'''
+secretGroup = 1
+keywords = ["admin_password"]
+
+# URL database yang memuat password.
+[[rules]]
+id = "database-url-with-password"
+description = "URL koneksi database yang memuat password"
+regex = '''(?i)(?:postgres(?:ql)?|mysql|mongodb)://[^:\s/]+:([^@\s]+)@'''
+secretGroup = 1
+keywords = ["postgres", "mysql", "mongodb"]
+
+# Nama variabel tak umum (contoh: ABOGOBOGA).
+# Rule bawaan tidak mengenali nama ini, jadi kita tambahkan sendiri.
+[[rules]]
+id = "bukuku-abogoboga"
+description = "Nilai rahasia pada variabel ABOGOBOGA"
+regex = '''(?im)ABOGOBOGA[ \t]*=[ \t]*['"]?([^\s'"(]{6,})['"]?[ \t]*$'''
+secretGroup = 1
+keywords = ["abogoboga"]
+
+# ---------------------------------------------------------------------
+# Allowlist: abaikan temuan yang memang bukan secret.
+# ---------------------------------------------------------------------
+[[allowlists]]
+description = "Dokumentasi, test fixture, dan laporan hasil scan bukan secret"
+paths = [
+  '''docs/.*\.md''',
+  '''README\.md''',
+  '''tests/.*''',
+  '''gitleaks-report\..*''',
+]
